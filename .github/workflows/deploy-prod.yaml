@@ -12,16 +12,22 @@ on:
 jobs:
   build-and-deploy-production:
     name: Deploy to prod on merge to main branch
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
     uses: Informasjonsforvaltning/workflows/.github/workflows/build-deploy.yaml@main
     with:
       app_name: fdk-community-service
       environment: prod
       cluster: digdir-fdk-prod
+      workload_identity: true
       dockerfile: prod.Dockerfile
       snapshot_disk: fdk-prod-community-service
       snapshot_name: autodeploy-prod-community-service
       snapshot_zone: europe-north1-a
     secrets:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      DIGDIR_FDK_AUTODEPLOY: ${{ secrets.DIGDIR_FDK_PROD_AUTODEPLOY }}
+      WIF_PROVIDER: ${{ secrets.DIGDIR_FDK_PROD_WIF_PROVIDER }}
+      DEPLOY_SA: ${{ secrets.DIGDIR_FDK_PROD_DEPLOY_SA }}
       SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
