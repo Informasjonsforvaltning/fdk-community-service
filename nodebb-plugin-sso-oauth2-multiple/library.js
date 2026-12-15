@@ -97,6 +97,9 @@ OAuth.loadStrategies = async (strategies) => {
 		clientSecret,
 		callbackURL,
 		passReqToCallback: true,
+		// Passport keeps state and the PKCE verifier in the session, so NodeBB's own state check is off.
+		state: true,
+		pkce: 'S256',
 	}, async (req, _token, _refreshToken, params, profile, done) => {
 		const { id, displayName, email } = profile;
 		if (id && !email) {
@@ -154,6 +157,7 @@ OAuth.loadStrategies = async (strategies) => {
 			register: registerLabel || 'Register',
 		},
 		color: '#666',
+		checkState: false,
 		scope: scope || 'openid email profile',
 		failureUrl: MISSING_EMAIL_PATH,
 	})));
