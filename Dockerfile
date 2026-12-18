@@ -4,7 +4,7 @@ USER root
 
 RUN apt-get update && \
     apt-get -y upgrade && \
-    apt-get -y install cron jq msmtp curl && \
+    apt-get -y install cron jq msmtp curl logrotate && \
     apt-get -y remove exim4-base exim4-config exim4-daemon-light && \
     ln -s /usr/bin/msmtp /usr/sbin/sendmail
 
@@ -35,6 +35,7 @@ COPY nodebb/config.json /opt/config
 COPY user-retention.sh /usr/local/bin
 COPY startup.sh /usr/local/bin
 COPY setup-msmtp.sh /usr/local/bin
+COPY logrotate-cron-log /etc/logrotate.d/cron-log
 RUN chmod +x /usr/local/bin/user-retention.sh \
     /usr/local/bin/startup.sh \
     /usr/local/bin/setup-msmtp.sh
