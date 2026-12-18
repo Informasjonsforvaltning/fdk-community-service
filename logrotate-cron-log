@@ -1,0 +1,10 @@
+/usr/src/app/files/log/cron.log {
+    su root node
+    weekly
+    maxsize 50M
+    rotate 4
+    compress
+    copytruncate
+    missingok
+    notifempty
+}
