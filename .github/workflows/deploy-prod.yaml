@@ -21,7 +21,6 @@ jobs:
       app_name: fdk-community-service
       environment: prod
       cluster: digdir-fdk-prod
-      workload_identity: true
       dockerfile: prod.Dockerfile
       snapshot_disk: fdk-prod-community-service
       snapshot_name: autodeploy-prod-community-service
