@@ -94,6 +94,14 @@ spec:
         name: fdk-community-service
         ports:
           - containerPort: 8080
+        readinessProbe:
+          httpGet:
+            path: /ping
+            port: 4567
+          initialDelaySeconds: 20
+          periodSeconds: 5
+          timeoutSeconds: 5
+          failureThreshold: 3
         resources:
           requests:
             memory: "1500Mi"
