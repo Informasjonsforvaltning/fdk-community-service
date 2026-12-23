@@ -1,0 +1,28 @@
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  labels:
+    app: fdk-community-service-claim0
+  name: fdk-community-service-claim0
+spec:
+  storageClassName: ""
+  volumeName: fdk-dev-staging-community-service
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10G
+---
+kind: PersistentVolume
+apiVersion: v1
+metadata:
+  name: fdk-dev-staging-community-service
+spec:
+  storageClassName: ""
+  capacity:
+    storage: 10G
+  accessModes:
+    - ReadWriteOnce
+  gcePersistentDisk:
+    pdName: fdk-dev-staging-community-service
+    fsType: ext4
